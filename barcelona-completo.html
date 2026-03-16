@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Trampas Barceló — Vicente López</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --violet: #6B4EFF;
+  --violet-2: #8E79FF;
+  --violet-soft: rgba(107, 78, 255, 0.12);
+  --green: #00A87A;
+  --green-soft: rgba(0, 168, 122, 0.12);
+  --ink: #17171C;
+  --ink-2: #262632;
+  --muted: #6E6E7B;
+  --muted-2: #8F90A0;
+  --border: #E7E5F0;
+  --surface: #F7F6FB;
+  --surface-2: #F2F0FA;
+  --white: #FFFFFF;
+  --shadow-sm: 0 8px 24px rgba(23, 23, 28, 0.05);
+  --shadow-md: 0 18px 40px rgba(23, 23, 28, 0.08);
+  --shadow-lg: 0 30px 80px rgba(23, 23, 28, 0.12);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  font-weight: 300;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(107,78,255,0.10), transparent 28%),
+    radial-gradient(circle at 85% 10%, rgba(0,168,122,0.08), transparent 22%),
+    linear-gradient(180deg, #FCFCFF 0%, #F7F7FB 45%, #F6F5FA 100%);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  height: 72px;
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  padding: 0 4rem;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(107,78,255,0.08);
+  box-shadow: 0 4px 20px rgba(23,23,28,0.04);
+  opacity: 0;
+  gap: 2rem;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(107,78,255,0.08), rgba(0,168,122,0.06));
+  border: 1px solid rgba(107,78,255,0.12);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.nav-logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.nav-logo:hover {
+  background: linear-gradient(135deg, rgba(107,78,255,0.12), rgba(0,168,122,0.10));
+  border-color: rgba(107,78,255,0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(107,78,255,0.12);
+}
+
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nav-name {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  line-height: 1;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 600;
+  padding: 8px 14px;
+  background: rgba(0,168,122,0.06);
+  border: 1px solid rgba(0,168,122,0.14);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.nav-right:hover {
+  background: rgba(0,168,122,0.10);
+  border-color: rgba(0,168,122,0.24);
+  box-shadow: 0 6px 16px rgba(0,168,122,0.14);
+}
+
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px rgba(0,168,122,0.12);
+  animation: pulse 2.5s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse { 
+  0%,100%{ 
+    opacity: 1;
+    box-shadow: 0 0 0 5px rgba(0,168,122,0.12);
+  } 
+  50%{ 
+    opacity: 0.4;
+    box-shadow: 0 0 0 8px rgba(0,168,122,0.06);
+  }
+}
+
+/* NAV RESPONSIVE */
+@media (max-width: 1024px) {
+  nav {
+    padding: 0 2.5rem;
+    height: 68px;
+  }
+  
+  .nav-name {
+    font-size: 14px;
+  }
+  
+  .nav-subtitle {
+    display: none;
+  }
+  
+  .nav-right {
+    font-size: 11px;
+    padding: 7px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 0 1.5rem;
+    height: 64px;
+    gap: 1rem;
+  }
+  
+  .nav-logo {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .nav-logo img {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .nav-name {
+    font-size: 13px;
+  }
+  
+  .nav-right {
+    font-size: 10px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    box-shadow: 0 0 0 4px rgba(0,168,122,0.10);
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    padding: 0 1rem;
+    height: 60px;
+  }
+  
+  .nav-left {
+    gap: 0.8rem;
+  }
+  
+  .nav-logo {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .nav-logo img {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .nav-name {
+    font-size: 12px;
+  }
+  
+  .nav-right {
+    display: none;
+  }
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: 150px 4rem 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  inset: 110px auto auto -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,78,255,0.14) 0%, rgba(107,78,255,0) 72%);
+  pointer-events:none;
+}
+.hero::after {
+  content:'';
+  position:absolute;
+  right: -40px;
+  top: 180px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,168,122,0.10) 0%, rgba(0,168,122,0) 72%);
+  pointer-events:none;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2.2rem;
+  opacity: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(107,78,255,0.10);
+  background: rgba(255,255,255,0.72);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.hero-label::before {
+  content:'';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--green));
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3.6rem, 7vw, 6.7rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin-bottom: 2rem;
+  max-width: 980px;
+}
+.hero-title .line { display: block; overflow: hidden; }
+.hero-title .line span { display: block; }
+.hero-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-body {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 620px;
+  margin-bottom: 3rem;
+  opacity: 0;
+}
+.hero-body strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  opacity: 0;
+}
+.btn-fill {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
+  color: #fff;
+  padding: 14px 30px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 16px 34px rgba(23,23,28,0.14);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.btn-fill:hover {
+  background: linear-gradient(135deg, var(--violet) 0%, #4F7BFF 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 38px rgba(107,78,255,0.22);
+}
+.btn-line {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(23,23,28,0.14);
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-line:hover {
+  color: var(--violet);
+  border-color: var(--violet);
+}
+
+/* Hero scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--violet), var(--green));
+  transform-origin: left;
+  animation: expandLine 2s ease-in-out infinite;
+}
+@keyframes expandLine {
+  0%,100%{ transform:scaleX(1); opacity:1; }
+  50%{ transform:scaleX(1.6); opacity:0.5; }
+}
+
+/* ─────────────────────────────
+   IMPACT BAND
+───────────────────────────── */
+.impact-band {
+  position: relative;
+  overflow: hidden;
+  padding: 6.5rem 4rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(107,78,255,0.22), transparent 28%),
+    radial-gradient(circle at 85% 75%, rgba(0,168,122,0.18), transparent 26%),
+    linear-gradient(135deg, #14141c 0%, #10101a 45%, #0b1320 100%);
+  color: #fff;
+}
+
+.impact-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.impact-band-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.impact-label {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.78);
+}
+
+.impact-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.impact-title em {
+  font-style: italic;
+  color: #8DFFC0;
+}
+
+.impact-body {
+  max-width: 560px;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.72);
+}
+
+.impact-metrics {
+  display: grid;
+  gap: 1rem;
+}
+
+.impact-metric {
+  padding: 1.4rem 1.3rem;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+}
+
+.impact-metric-num {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 300;
+  margin-bottom: 0.45rem;
+  color: #fff;
+}
+
+.impact-metric-text {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+}
+
+/* ─────────────────────────────
+   HOW IT WORKS — REDESIGNED
+───────────────────────────── */
+.how-section {
+  position: relative;
+  padding: 7rem 4rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.how-head {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 4rem;
+}
+
+.how-head-copy {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.2s forwards;
+}
+
+.how-head-copy .label {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--violet);
+  background: var(--violet-soft);
+}
+
+.how-head-copy .section-h {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.3rem, 4vw, 3.9rem);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
+
+.how-head-copy .section-h em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.how-head-copy .section-lead {
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 600px;
+}
+
+.how-intro-card {
+  align-self: stretch;
+  padding: 1.5rem 1.4rem;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(107,78,255,0.08) 0%, rgba(255,255,255,0.88) 100%);
+  border: 1px solid rgba(107,78,255,0.10);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.3s forwards;
+}
+
+.how-intro-kicker {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.how-intro-card p {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* STEPS ENHANCED */
+.steps-enhanced {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 3rem;
+}
+
+.steps-enhanced::before {
+  content: '';
+  position: absolute;
+  left: 33px;
+  top: 18px;
+  bottom: 18px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(107,78,255,0.16) 0%,
+    rgba(107,78,255,0.05) 100%
+  );
+  pointer-events: none;
+}
+
+.step-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 1.4rem;
+  align-items: start;
+  padding: 1.4rem;
+  border: 1px solid rgba(107,78,255,0.08);
+  border-radius: 22px;
+  background: rgba(255,255,255,0.78);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.step-row:hover {
+  transform: translateY(-3px);
+  border-color: rgba(107,78,255,0.20);
+  box-shadow: var(--shadow-md);
+}
+
+.step-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.step-n {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--violet);
+  background: linear-gradient(180deg, #ffffff 0%, #f3efff 100%);
+  border: 1px solid rgba(107,78,255,0.14);
+  box-shadow: 0 8px 20px rgba(107,78,255,0.10);
+}
+
+.step-content {
+  position: relative;
+  z-index: 1;
+}
+
+.step-topline {
+  margin-bottom: 0.4rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.step-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+
+.step-desc {
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 760px;
+}
+
+.step-desc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.step-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+}
+
+.step-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--violet);
+  background: rgba(107,78,255,0.10);
+  border: 1px solid rgba(107,78,255,0.10);
+}
+
+.step-tag-soft {
+  color: var(--green);
+  background: rgba(0,168,122,0.10);
+  border-color: rgba(0,168,122,0.10);
+}
+
+.step-row-highlight {
+  background:
+    linear-gradient(180deg, rgba(107,78,255,0.06) 0%, rgba(255,255,255,0.88) 100%);
+  border-color: rgba(107,78,255,0.16);
+}
+
+.step-row-highlight .step-n {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet) 0%, #4f7bff 100%);
+  border-color: transparent;
+  box-shadow: 0 12px 26px rgba(107,78,255,0.24);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─────────────────────────────
+   EDITORIAL SPLIT
+───────────────────────────── */
+.editorial-section {
+  padding: 6.5rem 4rem;
+  background:
+    linear-gradient(180deg, rgba(107,78,255,0.03) 0%, rgba(255,255,255,0) 100%);
+}
+
+.editorial-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.5rem;
+}
+
+.editorial-card {
+  border-radius: 24px;
+  padding: 2.2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.editorial-dark {
+  background:
+    radial-gradient(circle at top left, rgba(107,78,255,0.18), transparent 30%),
+    linear-gradient(135deg, #171721 0%, #101018 100%);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.editorial-light {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(107,78,255,0.08);
+}
+
+.editorial-label {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+.editorial-label.light {
+  color: var(--violet);
+}
+
+.editorial-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.editorial-title em {
+  font-style: italic;
+  color: #8DFFC0;
+}
+
+.editorial-text {
+  max-width: 520px;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.72);
+}
+
+.editorial-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.editorial-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.editorial-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--green));
+}
+
+/* ─────────────────────────────
+   PREVENTION BANNER
+───────────────────────────── */
+.prevention-banner {
+  padding: 6.5rem 4rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(107,78,255,0.08), transparent 28%),
+    linear-gradient(180deg, #F6F4FD 0%, #F3FAF7 100%);
+  border-top: 1px solid rgba(107,78,255,0.06);
+  border-bottom: 1px solid rgba(107,78,255,0.06);
+}
+
+.prevention-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.prevention-label {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--violet);
+  background: rgba(107,78,255,0.08);
+}
+
+.prevention-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 4.8vw, 4.5rem);
+  line-height: 1.06;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.prevention-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.prevention-text {
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.prevention-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ─────────────────────────────
+   RESPONSIVE EXTRA
+───────────────────────────── */
+@media (max-width: 768px) {
+  .impact-band,
+  .editorial-section,
+  .prevention-banner {
+    padding: 4.5rem 1.5rem;
+  }
+
+  .impact-band-inner,
+  .editorial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prevention-actions {
+    flex-direction: column;
+  }
+
+  .how-head {
+    grid-template-columns: 1fr;
+    margin-bottom: 2rem;
+  }
+
+  .steps-enhanced::before {
+    left: 26px;
+  }
+
+  .step-row {
+    grid-template-columns: 52px 1fr;
+    gap: 1rem;
+    padding: 1.1rem;
+    border-radius: 18px;
+  }
+
+  .step-n {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+
+  .step-topline {
+    font-size: 10px;
+  }
+
+  .step-title {
+    font-size: 1rem;
+  }
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(107,78,255,0.18) 20%, rgba(0,168,122,0.18) 80%, transparent 100%);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ── STATS STRIP ── */
+.stats {
+  padding: 2.2rem 4rem 4.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1.25rem;
+}
+.stat {
+  opacity: 0;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(107,78,255,0.08);
+  border-radius: 18px;
+  padding: 1.6rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.stat:hover {
+  transform: translateY(-3px);
+  border-color: rgba(107,78,255,0.22);
+}
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+  display: block;
+}
+.stat-num .unit {
+  font-size: 1.35rem;
+  color: var(--violet);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+  display: block;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* ── SECTIONS ── */
+.section {
+  padding: 7rem 4rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.section.alt {
+  max-width: 100%;
+  background:
+    linear-gradient(180deg, rgba(107,78,255,0.04) 0%, rgba(255,255,255,0.62) 100%),
+    var(--surface);
+  padding: 7rem 0;
+  border-top: 1px solid rgba(107,78,255,0.06);
+  border-bottom: 1px solid rgba(107,78,255,0.06);
+}
+.section.alt .section-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 1.25rem;
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--violet-soft);
+}
+.section-h {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.3rem, 4vw, 3.9rem);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
+.section-h em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-lead {
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 600px;
+}
+
+/* ── STEPS ── */
+.steps {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── FEATURES ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.feature {
+  padding: 2rem;
+  border: 1px solid rgba(107,78,255,0.08);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.78);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.feature:hover {
+  border-color: rgba(107,78,255,0.22);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--violet-soft), var(--green-soft));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+.feature-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+.feature-desc {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* ── INFO 2-COL ── */
+.info-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.info-col {
+  padding: 1.7rem 1.5rem;
+  border: 1px solid rgba(107,78,255,0.08);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.78);
+  box-shadow: var(--shadow-sm);
+}
+.info-col-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(107,78,255,0.08);
+}
+.info-col-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.info-col-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.info-col-list li::before {
+  content: '•';
+  color: var(--violet);
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 1rem;
+}
+
+/* ── FULL-WIDTH CALLOUT ── */
+.callout {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(107,78,255,0.18), transparent 30%),
+    radial-gradient(circle at 80% 80%, rgba(0,168,122,0.14), transparent 26%),
+    linear-gradient(135deg, #181821 0%, #11111A 100%);
+  color: white;
+  padding: 7rem 4rem;
+  text-align: center;
+}
+.callout::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+  pointer-events:none;
+}
+.callout-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 1.7rem;
+  opacity: 0;
+}
+.callout-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: white;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+}
+.callout-title em {
+  font-style: italic;
+  color: #8DFFC0;
+}
+.callout-body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.70);
+  max-width: 560px;
+  margin: 0 auto 3rem;
+  opacity: 0;
+}
+.callout-actions {
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  opacity:0;
+}
+.btn-white {
+  background: white;
+  color: var(--ink);
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-white:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+.btn-white-line {
+  color: rgba(255,255,255,0.78);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-white-line:hover {
+  color:white;
+  border-color: white;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 2.5rem 4rem;
+  border-top: 1px solid rgba(107,78,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.68);
+  backdrop-filter: blur(12px);
+}
+footer a {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px) {
+  .hero {
+    padding: 120px 1.5rem 70px;
+    min-height: auto;
+  }
+  .hero-title {
+    font-size: clamp(2.7rem, 12vw, 4.2rem);
+    line-height: 1.02;
+  }
+  .hero-body {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-scroll { left: 1.5rem; bottom: 1.8rem; }
+
+  .stats {
+    padding: 2rem 1.5rem 3.5rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section { padding: 5rem 1.5rem; }
+  .section.alt .section-inner { padding: 0 1.5rem; }
+
+  .steps { gap: 1rem; }
+
+  .features-grid { grid-template-columns: 1fr; }
+  .info-cols { grid-template-columns: 1fr; }
+
+  .callout { padding: 5rem 1.5rem; }
+  .callout-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .how-section {
+    padding: 5rem 1.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-left">
+    <!-- LOGO PLACEHOLDER - REEMPLAZAR CON LOGO DE VL -->
+    <div class="nav-logo" title="Municipalidad de Vicente López">
+      <!-- <img src="path-to-vl-logo.svg" alt="Vicente López"> -->
+      <!-- Placeholder SVG -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="6" fill="url(#paint0_linear)"/>
+        <path d="M10 16L14 20L22 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="paint0_linear" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6B4EFF"/>
+            <stop offset="100%" stop-color="#00A87A"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    
+    <div class="nav-brand">
+      <span class="nav-name">Trampas Barceló</span>
+      <span class="nav-subtitle">Vicente López</span>
+    </div>
+  </div>
+  
+  <div class="nav-right">
+    <div class="nav-dot"></div>
+    Sistema activo
+  </div>
+</nav>
+
+<!-- CALLOUT -->
+<div class="callout">
+  <div class="callout-label">Encontraste esta trampa</div>
+  <h2 class="callout-title">No la muevas.<br/>Está cuidando <em>tu barrio.</em></h2>
+  <p class="callout-body">Este dispositivo trabaja las 24 horas para proteger la salud de tus vecinos. Si querés saber más sobre el programa, visitá el sitio del municipio.</p>
+  <div class="callout-actions">
+    <a href="https://www.vicentelopez.gov.ar/agenda/dengue" class="btn-white" target="_blank">vicentelopez.gov.ar</a>
+    <a href="https://github.com/Municipalidad-de-Vicente-Lopez/Trampa_Barcelo" class="btn-white-line" target="_blank">White paper técnico</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Municipalidad de Vicente López · Salud Pública</div>
+  <h1 class="hero-title">
+    <span class="line"><span>Vigilamos el mosquito</span></span>
+    <span class="line"><span>para cuidar <em>tu barrio.</em></span></span>
+  </h1>
+  <p class="hero-body">
+    Las Trampas Barceló son dispositivos híbridos instalados en Vicente López que detectan y monitorean el <strong>Aedes aegypti</strong> —vector del Dengue, Zika y Chikungunya— usando inteligencia artificial, de forma continua y automática.
+  </p>
+  <div class="hero-actions">
+    <a href="#como-funciona" class="btn-fill">Cómo funciona</a>
+    <a href="#dengue" class="btn-line">Info sobre Dengue</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</div>
+
+<!-- IMPACT STRIP -->
+<section class="impact-band blur-reveal">
+  <div class="impact-band-inner">
+    <div class="impact-band-copy">
+      <span class="impact-label">Monitoreo inteligente</span>
+      <h2 class="impact-title">
+        Datos en tiempo real para actuar <em>antes del brote.</em>
+      </h2>
+      <p class="impact-body">
+        Cada captura aporta información útil para anticipar focos de riesgo y orientar operativos de prevención con mayor precisión territorial.
+      </p>
+    </div>
+
+    <div class="impact-metrics">
+      <div class="impact-metric">
+        <span class="impact-metric-num">24h</span>
+        <span class="impact-metric-text">Monitoreo continuo</span>
+      </div>
+      <div class="impact-metric">
+        <span class="impact-metric-num">IA</span>
+        <span class="impact-metric-text">Detección automatizada</span>
+      </div>
+      <div class="impact-metric">
+        <span class="impact-metric-num">Mapa</span>
+        <span class="impact-metric-text">Lectura georreferenciada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS — REDESIGNED -->
+<section class="section how-section" id="como-funciona">
+  <div class="how-head">
+    <div class="how-head-copy">
+      <span class="label">Funcionamiento</span>
+      <h2 class="section-h">Seis pasos,<br><em>todo automático.</em></h2>
+      <p class="section-lead">
+        Cada trampa opera sin intervención humana desde que se instala. Así funciona el circuito completo: desde la atracción del mosquito hasta la generación de información útil para la acción preventiva.
+      </p>
+    </div>
+
+    <div class="how-intro-card">
+      <span class="how-intro-kicker">Sistema híbrido</span>
+      <p>
+        Biología, visión artificial, hardware embebido y análisis territorial trabajando en una única secuencia operativa.
+      </p>
+    </div>
+  </div>
+
+  <div class="steps-enhanced">
+    <article class="step-row">
+      <div class="step-side">
+        <div class="step-n">01</div>
+      </div>
+      <div class="step-content">
+        <div class="step-topline">Inicio del ciclo</div>
+        <h3 class="step-title">Atracción</h3>
+        <p class="step-desc">
+          El recipiente inferior contiene una infusión orgánica que atrae a las hembras grávidas del <strong>Aedes aegypti</strong>, replicando las condiciones de un criadero natural.
+        </p>
+      </div>
+    </article>
+
+    <article class="step-row">
+      <div class="step-side">
+        <div class="step-n">02</div>
+      </div>
+      <div class="step-content">
+        <div class="step-topline">Captura biológica</div>
+        <h3 class="step-title">Captura de adultos y huevos</h3>
+        <p class="step-desc">
+          La cámara superior atrapa a los mosquitos adultos. Una paleta sumergida retiene los huevos depositados para análisis de oviposición e índice larval.
+        </p>
+      </div>
+    </article>
+
+    <article class="step-row">
+      <div class="step-side">
+        <div class="step-n">03</div>
+      </div>
+      <div class="step-content">
+        <div class="step-topline">Registro digital</div>
+        <h3 class="step-title">Fotografía automática</h3>
+        <p class="step-desc">
+          Una Raspberry Pi con cámara integrada toma imágenes periódicas del interior de la trampa y las sincroniza automáticamente en la nube mediante RClone.
+        </p>
+        <div class="step-tags">
+          <span class="step-tag">Hardware: Raspberry Pi</span>
+          <span class="step-tag step-tag-soft">Captura programada</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-row step-row-highlight">
+      <div class="step-side">
+        <div class="step-n">04</div>
+      </div>
+      <div class="step-content">
+        <div class="step-topline">Lectura inteligente</div>
+        <h3 class="step-title">Análisis con inteligencia artificial</h3>
+        <p class="step-desc">
+          Un modelo YOLOv10 entrenado específicamente analiza cada imagen: detecta, cuenta y clasifica los mosquitos capturados por especie en tiempo real.
+        </p>
+        <div class="step-tags">
+          <span class="step-tag">Modelo: YOLOv5</span>
+          <span class="step-tag step-tag-soft">Detección automatizada</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-row">
+      <div class="step-side">
+        <div class="step-n">05</div>
+      </div>
+      <div class="step-content">
+        <div class="step-topline">Capa territorial</div>
+        <h3 class="step-title">Mapa de riesgo georreferenciado</h3>
+        <p class="step-desc">
+          Los datos de cada trampa alimentan un mapa de densidad poblacional del mosquito que permite visualizar en tiempo real las zonas de mayor riesgo del partido.
+        </p>
+      </div>
+    </article>
+
+    <article class="step-row">
+      <div class="step-side">
+        <div class="step-n">06</div>
+      </div>
+      <div class="step-content">
+        <div class="step-topline">Respuesta preventiva</div>
+        <h3 class="step-title">Acción focalizada</h3>
+        <p class="step-desc">
+          El equipo de epidemiología utiliza esa información para priorizar operativos de fumigación, descacharrado y prevención antes de que se produzca un brote.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- EDITORIAL SPLIT -->
+<section class="editorial-section">
+  <div class="editorial-grid">
+    <div class="editorial-card editorial-dark">
+      <span class="editorial-label">Por qué importa</span>
+      <h3 class="editorial-title">
+        Una trampa no es solo un dispositivo:<br/><em>es una señal temprana.</em>
+      </h3>
+      <p class="editorial-text">
+        Detectar presencia del mosquito antes de que aumente su densidad permite tomar decisiones de salud pública con más rapidez y mejor focalización.
+      </p>
+    </div>
+
+    <div class="editorial-card editorial-light">
+      <span class="editorial-label light">Qué permite</span>
+      <ul class="editorial-list">
+        <li>Priorizar fumigación en zonas críticas</li>
+        <li>Planificar operativos de descacharrado</li>
+        <li>Visualizar evolución territorial del riesgo</li>
+        <li>Trabajar con evidencia y no solo por demanda</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<div class="section alt">
+  <div class="section-inner">
+    <span class="label">Tecnología</span>
+    <h2 class="section-h">Desarrollado en Vicente López,<br/><em>disponible para todos.</em></h2>
+    <p class="section-lead">Todo el sistema fue creado por la Subsecretaría de Modernización del municipio usando hardware de bajo costo y código abierto. Autores: César Riat y Mario Schieder, 2021.</p>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-title">Visión artificial (YOLOv5)</div>
+        <div class="feature-desc">Red neuronal entrenada para reconocer al Aedes aegypti con alta precisión, distinguiéndolo de otras especies en condiciones reales de campo.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📡</div>
+        <div class="feature-title">IoT con Raspberry Pi</div>
+        <div class="feature-desc">Microcomputador de bajo consumo que opera autónomamente: ejecuta el script, captura imágenes y envía datos a la nube sin intervención humana.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">☁️</div>
+        <div class="feature-title">Sincronización en la nube</div>
+        <div class="feature-desc">Con RClone, cada trampa sube automáticamente sus imágenes a Google Drive para análisis centralizado de toda la red del municipio.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔓</div>
+        <div class="feature-title">Código abierto</div>
+        <div class="feature-desc">El proyecto está publicado en GitHub y en la plataforma de datos abiertos de Vicente López. Cualquier municipio puede replicarlo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DENGUE -->
+<div class="section" id="dengue">
+  <span class="label">Salud Pública</span>
+  <h2 class="section-h">Lo que necesitás<br/><em>saber del Dengue.</em></h2>
+  <p class="section-lead">El Aedes aegypti transmite Dengue, Zika y Chikungunya. Conocer sus hábitos es la mejor forma de prevenir su proliferación.</p>
+
+  <div class="info-cols">
+    <div class="info-col" style="opacity:0">
+      <div class="info-col-title">Síntomas del Dengue</div>
+      <ul class="info-col-list">
+        <li>Fiebre alta repentina, sin tos ni resfrío</li>
+        <li>Dolor de cabeza intenso, especialmente detrás de los ojos</li>
+        <li>Dolores musculares y articulares fuertes</li>
+        <li>Náuseas, vómitos y malestar general</li>
+        <li>Sarpullido rojizo en la piel</li>
+        <li>Si tenés síntomas: consultá al médico. No te automediques con aspirina ni ibuprofeno.</li>
+      </ul>
+    </div>
+    <div class="info-col" style="opacity:0">
+      <div class="info-col-title">Cómo eliminar criaderos</div>
+      <ul class="info-col-list">
+        <li>Eliminá objetos en desuso que acumulen agua: latas, neumáticos, botellas</li>
+        <li>Poné boca abajo baldes, palanganas y recipientes</li>
+        <li>Tapá tanques y depósitos de agua</li>
+        <li>Rellená floreros con arena húmeda en lugar de agua</li>
+        <li>Vaciá los desagües de aires acondicionados</li>
+        <li>Mantené la pileta con cloro y los bordes limpios</li>
+      </ul>
+    </div>
+    <div class="info-col" style="opacity:0">
+      <div class="info-col-title">Cómo protegerte</div>
+      <ul class="info-col-list">
+        <li>Usá repelente aprobado y renovalo cada 4–6 horas</li>
+        <li>Vestí ropa clara que cubra brazos y piernas</li>
+        <li>Evitá espacios abiertos al amanecer y al atardecer</li>
+        <li>Colocá mosquiteros en ventanas y tules en cochecitos</li>
+        <li>En niños: aplicá el repelente en tus manos y luego en su piel</li>
+      </ul>
+    </div>
+    <div class="info-col" style="opacity:0">
+      <div class="info-col-title">El mosquito en Vicente López</div>
+      <ul class="info-col-list">
+        <li>El municipio realiza operativos de fumigación y descacharrado periódicos</li>
+        <li>Las Trampas Barceló monitorean su presencia en tiempo real en todo el partido</li>
+        <li>Vive en hogares, en zonas frescas y sombreadas</li>
+        <li>Se reproduce en agua quieta, limpia y en recipientes pequeños</li>
+        <li>Más info: vicentelopez.gov.ar/agenda/dengue</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PREVENTION BANNER -->
+<section class="prevention-banner">
+  <div class="prevention-inner">
+    <span class="prevention-label">Prevención comunitaria</span>
+    <h2 class="prevention-title">
+      La tecnología ayuda,<br/>pero la prevención empieza <em>en casa.</em>
+    </h2>
+    <p class="prevention-text">
+      Eliminar recipientes con agua acumulada, usar repelente y mantener patios y balcones limpios sigue siendo la medida más importante para reducir criaderos.
+    </p>
+    <div class="prevention-actions">
+      <a href="#dengue" class="btn-fill">Ver medidas de prevención</a>
+      <a href="https://www.vicentelopez.gov.ar/agenda/dengue" class="btn-line" target="_blank">Sitio del municipio</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Trampas Barceló · Municipalidad de Vicente López · C. Riat &amp; M. Schieder, 2021 · <a href="mailto:cesar.riat@vicentelopez.gov.ar">cesar.riat@vicentelopez.gov.ar</a></span>
+  <span>Página vinculada al código QR de la trampa.</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="/gsap-advanced.js"></script>
+</body>
+</html>
